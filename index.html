@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c25">
+<meta name="description" content="A deep-sea acoustic deduction game. Listen from five stations and chart the hidden choir.">
+<title>Hadal Choir · A deep-sea listening game</title>
+<link rel="icon" href="art/mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="console.css">
+<link rel="preload" as="image" href="art/seafloor-shelf.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/squid.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/pressure-bezel.webp" fetchpriority="low">
+<script defer src="survey.js"></script><script defer src="chart.js"></script><script defer src="audio.js"></script><script defer src="receiver.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<header class="mast">
+  <button class="brand" data-act="home" aria-label="Hadal Choir home"><i class="brandwave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>Hadal Choir</button>
+  <nav aria-label="Instruments"><button data-act="journal">Field journal <kbd>J</kbd></button><button data-act="sound" id="sound" aria-pressed="true">Sound on <kbd>M</kbd></button><button data-act="guide" aria-label="Field guide and controls">Guide <kbd>?</kbd></button></nav>
+</header>
+<main id="app"></main>
+<dialog id="dialog"><div id="dialogbody"></div></dialog>
+<div class="sr" id="status" role="status" aria-live="polite"></div>
+<noscript>This game requires JavaScript to run the local acoustic chart.</noscript>
+</body></html>

@@ -1,0 +1,126 @@
+/* A marine survey instrument. The paintings sit beneath the live chart and controls. */
+.workspace {
+  --region-light:#a2d8c7;
+  isolation:isolate;position:relative;
+}
+.region-canyon {--region-light:#e9c18d}
+.region-vents {--region-light:#cbb5ee}
+.region-scar {--region-light:#9acfee}
+.region-pit {--region-light:#e6c891}
+.workspace::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,16,21,.44),rgba(5,20,25,.87) 40%,#081c24 98%),var(--terrain) center 29% / cover;
+}
+.divehead .overline,.divehead .depth b {color:var(--region-light)}
+.divehead h1 {text-shadow:0 2px 12px #07171e}
+.depth {display:flex;align-items:center;gap:5px;color:#eff1df;font-variant-numeric:tabular-nums}
+.depth-meter {width:46px;height:12px;background:repeating-linear-gradient(90deg,transparent 0 5px,var(--region-light) 5px 7px);opacity:.7;clip-path:polygon(0 80%,100% 0,100% 100%,0 100%);margin-right:7px}
+.map-panel,.receiver {
+  border:9px solid #354342;
+  border-image:url(art/pressure-bezel.webp) 55 53 57 52 / 9px / 0 stretch;
+  background:#10232a;box-shadow:0 9px 25px #0006,inset 0 0 20px #0007;
+}
+.panel-cap,.legend,.chart-foot {
+  background:linear-gradient(90deg,#12282b,#192e30 54%,#102327);
+  border-color:#56645b85;
+}
+.panel-cap{padding:7px 13px;color:#c6d4bc}
+#sites {color:#d8f1db;font-variant-numeric:tabular-nums}
+#sites::before {content:"◆";display:inline-block;color:var(--mint);font-size:.65em;margin-right:7px}
+.plot {
+  background:linear-gradient(180deg,#061c271c,#071b2433),var(--terrain) center / cover;
+  box-shadow:inset 0 0 32px #0006;
+}
+.chart-foot{min-height:37px;padding:6px 13px;font-size:clamp(13px,1vw,17px);color:#c8d6ce}
+.legend{padding:6px 13px;gap:7px 18px}
+.receiver{background:linear-gradient(125deg,#203531,#11262a 55%,#162b2b)}
+.subject{height:clamp(110px,20vh,280px)}
+.subject img{object-position:50% 42%}
+.subject::after{background:linear-gradient(0deg,#102427 0%,#0a202b66 42%,transparent 72%)}
+.subject>div{bottom:9px;left:13px}
+.subject h2{color:#fff3d8}
+.instrument{padding:0 clamp(11px,1.05vw,23px) 12px}
+.scope{border:1px solid #718277;border-radius:10px / 16px;background:radial-gradient(ellipse at 40% 15%,#214b3d,#0b211e 77%);box-shadow:inset 0 0 12px #010a09,0 1px 0 #8f978050,0 -2px 2px #090e0d;overflow:hidden;margin:3px 0 10px;padding:6px 9px 5px}
+.scope-top{display:flex;align-items:center;gap:7px;font-size:clamp(11px,.87vw,16px);font-weight:600;color:#ccedd3;line-height:1.25}
+#scope-measure{margin-left:auto;color:#e4f4ce;font-variant-numeric:tabular-nums}
+.status-lamp{width:6px;height:6px;border-radius:50%;background:#97eaa5;box-shadow:0 0 7px #79f5a095}
+.scope:is([data-phase="sending"],[data-phase="locked"]) .status-lamp{background:#ffcf84;box-shadow:0 0 8px #f5bb73}
+#scope-trace{width:100%;height:clamp(36px,6.1vh,88px);display:block;margin-top:2px}
+.caprow .overline{color:#cdd4b9}
+#records{margin:4px 0 8px}.no-reading{height:28px}
+.record{height:26px}.record .wave{max-width:35%;margin-left:auto}
+#actionzone{min-height:0;padding-top:10px}
+#actionzone p{margin:5px 0 9px;min-height:0;color:#c2d4cd}
+.station-row{gap:9px}
+.station-row button{border:1px solid #a48c66;border-bottom:3px solid #796c50;border-radius:13px / 9px;min-width:42px;min-height:35px;color:#ffe4b2;background:linear-gradient(#38504c,#1c3133);box-shadow:inset 0 1px #b6ad855e,0 2px 4px #0006}
+.station-row button:hover:enabled{background:linear-gradient(#536458,#314646)}
+.station-row button:disabled{opacity:.5}
+.confirm{background:linear-gradient(100deg,#d0e1b6,#b3dfcb);color:#102d2c}
+@media(min-width:1800px){.map-panel,.receiver{border-width:13px;border-image-width:13px}.subject{height:24vh}.scope{margin-block:7px 15px;padding:10px 14px}.record{height:36px}.chart-foot{min-height:42px}}
+@media(min-width:801px) and (max-height:730px){
+  .subject{height:90px}.instrument{padding:0 10px 7px}.scope{margin:2px 0 5px;padding:4px 7px 2px}
+  #scope-trace{height:27px}.record{height:21px}#records{margin:3px 0 4px}#actionzone{min-height:0;padding-top:6px}#actionzone h3{font-size:23px}
+  #actionzone p{margin:3px 0 6px;line-height:1.26}.panel-cap{padding-block:5px}.chart-foot{min-height:33px}.station-row button{min-height:30px}
+}
+@media(min-width:801px) {
+  .workspace{display:flex;flex-direction:column;height:calc(100svh - clamp(56px,7vh,77px));min-height:570px}
+  .divehead,.lower{flex:none}
+  .console{flex:1;min-height:0}
+  .map-panel,.receiver{min-height:0}
+  .plot{height:auto;min-height:180px}
+}
+
+.station-tray{background:linear-gradient(105deg,#142b2d,#142b2a 72%,#1c312e);border-top:1px solid #6a78675e;padding:7px 13px 9px}
+.station-tray[hidden]{display:none}
+.tray-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#cbdac3;margin-bottom:5px}
+.tray-label span{font-size:.76rem;font-weight:500;letter-spacing:0;text-transform:none;color:#bfd3ca}
+.station-row{display:flex;gap:7px;align-items:stretch}
+.station-row button{flex:1;display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;gap:1px 8px;text-align:left;padding:4px 9px;min-width:0;max-width:268px;min-height:40px;border-radius:5px}
+.station-row button b{grid-row:1 / 3;font-size:1.08rem;line-height:1.1;color:#ffe4b2}
+.station-row button>span:not(.bands){font-size:.8rem;color:#e1eee2}
+.station-row button small{grid-column:2;color:#c0d5c9;font-size:.7rem;line-height:1.15}
+.bands{display:flex;gap:3px;height:4px;min-width:0}
+.bands i{background:#9edccb;height:100%;border-radius:1px}
+.bands i:nth-child(even){background:#d9bd8e}
+#actionzone .primary{width:100%;min-height:35px;padding:8px 12px}
+@media(max-width:800px){
+  .station-tray{padding:7px 9px}
+  .station-row button{padding:4px 5px;column-gap:3px}
+  .tray-label{flex-wrap:wrap;gap:1px 8px}
+}
+@media(max-height:730px) and (min-width:801px){
+  .station-tray{padding:4px 10px 6px}
+  .station-row button{min-height:33px}
+  .tray-label{margin:0 0 3px}
+}
+/* Reserve a full two-line reading below the controls so hovering cannot move a station during a click. */
+@media(min-width:801px) and (max-width:1280px){.chart-foot{height:48px;flex:none}}
+@media(max-width:800px){.chart-foot{min-height:54px}}
+.workspace[data-sounding="send"] #sites{color:#ffdc9b}
+.workspace[data-sounding="echo"] #sites{color:#bafbd1}
+.workspace[data-isolated="true"] .subject::before{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,#d7ffe646 49%,transparent 67%);background-size:240% 100%;
+  animation:catch-light .8s ease-out both
+}
+@keyframes catch-light{from{background-position:120% 0;opacity:0}30%{opacity:1}to{background-position:-40% 0;opacity:0}}
+.result-image{overflow:hidden;isolation:isolate}
+.result[data-discovery="playing"] .result-image img{animation:surface-specimen 1.35s cubic-bezier(.19,.55,.2,1) both;transform-origin:58% 45%}
+@keyframes surface-specimen{
+  from{transform:scale(1.20);filter:brightness(.24) saturate(.55) contrast(1.22)}
+  40%{filter:brightness(.74) saturate(.85) contrast(1.12)}
+  to{transform:scale(1);filter:brightness(1) saturate(1) contrast(1)}
+}
+.result[data-discovery="playing"] .result-image::after{
+  content:"";position:absolute;inset:-15%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 32%,#b1eece2b 44%,#fff1bb66 50%,transparent 55%);
+  animation:discovery-light 1.2s ease-out both
+}
+@keyframes discovery-light{from{transform:translateX(-75%)}to{transform:translateX(80%)}}
+.skip-discovery{position:absolute;right:14px;bottom:14px;z-index:2;background:#102629e6;border:1px solid #a6c8b9;color:#eaf3dd;padding:7px 10px;font-size:.82rem}
+.skip-discovery kbd{margin-left:4px;color:#e1e9d6}
+@media(prefers-reduced-motion:reduce){.workspace[data-isolated="true"] .subject::before{display:none}}
+
+
+
+
